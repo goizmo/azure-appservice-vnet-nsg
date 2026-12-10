@@ -1,6 +1,6 @@
 # Azure App Service + VNet Integration + NSG (Terraform)
 
-Proyecto de infraestructura como código para desplegar una aplicación Linux en Azure App Service integrada en una red virtual. El objetivo es demostrar redes Azure, una subred delegada para App Service, reglas de NSG y controles de seguridad básicos.
+Laboratorio de Terraform que define una aplicación Linux en Azure App Service con integración en una red virtual, una subred delegada, controles de salida mediante NSG e identidad administrada. Este README describe el diseño y cómo reproducirlo; no acredita un despliegue activo.
 
 ## Arquitectura
 
@@ -22,7 +22,7 @@ Subnet app-integration (10.20.1.0/26, delegated to Microsoft.Web/serverFarms)
 
 > **Matiz importante:** VNet Integration permite que App Service haga llamadas **de salida** por la VNet. Las reglas inbound del NSG no controlan el acceso público a la web. Para controlar entrada se usan App Service Access Restrictions o un Private Endpoint. Consulta la [documentación de Microsoft](https://learn.microsoft.com/azure/app-service/overview-vnet-integration).
 
-## Recursos creados
+## Recursos definidos en Terraform
 
 - Resource Group
 - Virtual Network y subred dedicada `/26`
